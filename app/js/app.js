@@ -7548,7 +7548,7 @@ const P50S=img=>{const m=img.match(/^img\/(p2[01])\/([a-z0-9]+)\.webp$/);return 
 const H50ST=[
   ['DAY 1 · ARRIVE',[['arr',P50('arrival'),'Airport pickup','q:Airport','Fixed fares'],['sim',P50('phone'),'SIM and phone','q:Phone','Compare plans'],['stay',P50('bedroom'),'Short stays','v:rooms','A few nights']]],
   ['WEEK 1 · SETTLE',[['food','img/p17/feast.webp','Taste of home','v:food','Home cooks'],['legal',P50('passport'),'Paperwork and legal','v:legal50','Lawyers, visa'],['rent',P50('studio2'),'Homes for rent','v:rooms','@rooms']]],
-  ['MONTH 1 · WORK AND STUDY',[['jobs','img/p17/resume.webp','Jobs for you','v:jobs','@jobs'],['col','img/p18/work.webp','Colleges and courses','q:College','Ask for fees'],['ev',P50('dinner'),'Events','k:ev15','@events']]],
+  ['MONTH 1 · WORK AND STUDY',[['jobs','img/p20/work.webp','Jobs for you','v:jobs','@jobs'],['col','img/p22/globe.webp','Colleges and courses','q:College','Ask for fees'],['ev',P50('dinner'),'Events','k:ev15','@events']]],
   ['ONCE SETTLED · GROW',[['car',P50('suv'),'Used cars','v:c12sell','@cars'],['mob','img/p22/headset.webp','Used phones','v:c12sell','Buy or sell'],['buy','img/p15/house.webp','Buy or sell a home','q:Home sale','Ask agents'],
     ['shop','img/p15/store.webp','Shops near you','v:soon50:shop','By Neutant'],['nm','img/p15/rings.webp','Find a life partner','x:https://neumarry.com','By NeuMarry']]]];
 const SOON50={col:['img/p18/work.webp','Colleges and courses','Colleges and course centres in your city are joining NeuAmigo. When the first ones list, you will see what they teach, how long it takes and the full fee here.'],
@@ -7752,7 +7752,7 @@ const SP53={cars:'img/p20/carcity.webp',tech:'img/p23/laptop.webp',furniture:'im
 function sp53for(s){const t=String((s&&s.title)||''),h=[...String((s&&s.id)||t)].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,0),pick=L=>L[Math.abs(h)%L.length];
   if(/i ?phone|phone|samsung|pixel|galaxy/i.test(t))return 'img/p23/phone.webp';
   if(/laptop|macbook|notebook|computer/i.test(t))return 'img/p23/laptop.webp';
-  if(/sofa|couch|seat/i.test(t))return pick(['img/p19/sofa.webp','img/p20/living.webp','img/p20/livingy.webp']);
+  if(/sofa|couch|seat/i.test(t))return 'img/p20/living.webp';
   const c=a9cat(s);if(c==='cars')return pick(['img/p20/carcity.webp','img/p19/usedcar.webp','img/p23/suv.webp']);return SP53[c]||SP53.other}
 function h53food(){const L=a44load(),city=c9city()||'your city',fr=P15.f.h53fr||'all';
   const head=h53top('Taste of home',`<button class="h53-ch" data-a="p15open" data-v="foodpost">Sell food</button>`);
@@ -7790,7 +7790,7 @@ function h53room(id){let r=(P15.rooms||[]).find(x=>String(x.id)===String(id));
   if(!r&&!P15.r53ld){P15.r53ld=1;API.rpc('rooms15',{maxrent:0}).then(x=>{P15.rooms=x||[];render()}).catch(()=>{render()});return c9wrap(h53top('Home')+(typeof spinner==='function'?spinner('Loading'):''))}const dk=(typeof a46th==='function'&&a46th()==='dark');
   if(!r)return c9wrap(h53top('Home')+`<div class="h53-in"><div class="h53-empty"><b>This home is not listed any more</b><small>The owner may have marked it as taken.</small><button class="h53-go" data-a="p15open" data-v="rooms">See other homes</button></div></div></div>`);
   const TY={private:'Private room',shared:'Shared room',whole:'Whole place'},ph=r.photos&&r.photos[0]&&PC15()?phUrl15(r.photos[0]):'';let from='';try{from=new Date(r.from).toLocaleDateString(RM_I18N.locale,{day:'numeric',month:'short'})}catch(e){}
-  return c9wrap(`<div class="h53 h53d${dk?' dk':''}"><div class="h53-hero">${ph?`<img src="${esc(ph)}" alt="">`:`<img ${a4src('img/p20/room.webp')} alt=""><span class="h53-cnt">Example photo · owner adds theirs</span>`}</div>
+  return c9wrap(`<div class="h53 h53d${dk?' dk':''}"><div class="h53-hero">${ph?`<img src="${esc(ph)}" alt="">`:`<img ${a4src(typeof n62rp==='function'?n62rp(r.id):'img/p20/room.webp')} alt=""><span class="h53-cnt">Example photo · owner adds theirs</span>`}</div>
    <div class="h53-top h53-ov"><button class="h53-bk" data-a="p15back" aria-label="Back">Back</button></div>
    <div class="h53-in h53-up"><div class="h53-card h53-pad"><small class="h53-k">${esc((TY[r.type]||'Home').toUpperCase())}${r.sponsored?' · SPONSORED':''}</small><h1 class="h53-h1">${esc(r.title)}</h1><small class="h53-sub">${esc(r.area||'')}${from?' · from '+esc(from):''}</small>
      <div class="h53-kv two"><div><small>Rent</small><b>${esc(a4money(r.rent,r.currency))}</b></div><div><small>Free from</small><b>${esc(from||'Now')}</b></div></div>
@@ -7834,7 +7834,7 @@ function h54events(){const c=c9city(),city=c||'your city',ev=zdata8('events15','
      <div class="h53-bd"><small class="h53-k">WEEKEND CLUB</small><b class="h53-t">Every weekend, new friends</b><small>Members book first and get members-only nights.</small>
      <div class="h53-row"><span class="h53-pr">${p15price('wc_month_a')?'From '+esc(p15price('wc_month_a'))+'<small> /month</small>':'Membership'}</span><button class="h53-go" data-a="p15open" data-v="club">See the Club</button></div></div></div>`;
   const list=l.length?`<p class="h53-lead">${l.length} ${l.length===1?'event':'events'} coming up in ${esc(city)} · price on every event</p><div class="h53-list">${l.map(card).join('')}</div>`
-    :`<div class="h53-empty"><span class="h53-eph"><img ${a4src('img/p20/dinner.webp')} alt="" loading="lazy"></span><b>No events here yet this week</b><small>We will notify you when the next event is added in ${esc(city)}.</small>${n59btn('event')}<button class="h53-go2" data-a="p15open" data-v="newev">Host an event</button></div>`;
+    :`<div class="h53-empty"><span class="h53-eph"><img ${a4src('img/p15/hall.webp')} alt="" loading="lazy"></span><b>No events here yet this week</b><small>We will notify you when the next event is added in ${esc(city)}.</small>${n59btn('event')}<button class="h53-go2" data-a="p15open" data-v="newev">Host an event</button></div>`;
   const host=`<div class="h53-two"><button data-a="p15open" data-v="newev"><span class="h53-ph2"><img ${a4src('img/p17/seats.webp')} alt="" loading="lazy"></span><b>Host an event</b><small>Sell seats to people new in ${esc(city)}</small></button><button data-a="p15open" data-v="club"><span class="h53-ph2"><img ${a4src('img/p22/tickets.webp')} alt="" loading="lazy"></span><b>My tickets</b><small>Tickets work without internet</small></button></div>`;
   return c9wrap(`<div class="h53 h54 a9${dk?' dk':''}" data-t="fun" data-a9="${cur}"><div class="h53-top h54-top"><span class="h54-ttl"><small>In ${esc(city)}</small><b>Events</b></span><button class="h53-ch" data-a="p15open" data-v="newev">Host</button></div>${seg}<div class="h53-in">${club}${list}${host}<p class="h53-ex">Hosts set their own prices and run their events. Just for fun: no money games.</p></div></div>`)}
 /* Phone bar space only when the app really draws under the phone bar (his 21:13 screenshot: an extra band under the
@@ -8416,7 +8416,7 @@ Object.assign(A,{n61all(el){P15.n61s=+(el&&el.dataset.s||0);if(typeof A.p15open=
 const N62T=[['homes','Homes','img/p20/keys.webp','#123A8C','#0B2560'],['jobs','Jobs','img/p20/work.webp','#0E5C4A','#08392E'],['food','Food','img/p17/feast.webp','#8A3B1E','#561F0D'],
   ['stays','Stays','img/p20/bed.webp','#4B2E83','#2D1A55'],['papers','Papers','img/p20/passports.webp','#1F4E6B','#123247'],['cars','Cars','img/p19/usedcar.webp','#3A3F4B','#22262E'],['events','Events','img/p20/dinner.webp','#7A2448','#4A1229']];
 const N62W={homes:'homes',jobs:'jobs',food:'home food',stays:'short stays',papers:'visa help',cars:'used cars',events:'events'};
-const N62RP=['img/p20/room.webp','img/p20/studio.webp','img/p20/livingy.webp','img/p20/living.webp','img/p23/studio2.webp'];
+const N62RP=['img/p20/room.webp','img/p20/studio.webp','img/p20/living.webp','img/p23/studio2.webp'];
 function n62rp(id){let h=0;String(id||'').split('').forEach(c=>{h=(h*31+c.charCodeAt(0))|0});return N62RP[Math.abs(h)%N62RP.length]}
 function n62img(src,ex){return `<img ${a4src(src)} alt="" decoding="async" loading="lazy">${ex?'<span class="n62-ex">Example photo</span>':''}`}
 function n62money(v,c){try{return a4money(v,c)}catch(e){return ''}}
@@ -8511,7 +8511,25 @@ Object.assign(A,{n62t(el){P15.n62=el.dataset.k;P15.n62f='';render();const m=docu
   document.addEventListener('load',e=>{const t=e.target;if(t&&t.tagName==='IMG')fit(t)},true);
   /* phone top bar = page colour (no coloured header bands any more) */
   function bar(){try{const m=document.querySelector('meta[name=theme-color]');if(!m)return;const c=H.classList.contains('gl-lt')?'#F3F1EC':'#07090F';if(m.content!==c)m.content=c}catch(e){}}
-  const _ar=afterRenderEvents;afterRenderEvents=function(){const r=_ar.apply(this,arguments);amb();fitAll();bar();setTimeout(()=>{fitAll();bar()},350);return r};
+  const _ar=afterRenderEvents;afterRenderEvents=function(){const r=_ar.apply(this,arguments);amb();lbl();fitAll();bar();mFill();setTimeout(()=>{lbl();fitAll();bar()},350);return r};
+
+  /* 4) the right photo for each row by its words (Plus page rows showed one calendar photo for everything) */
+  const LBL={'NeuAmigo Plus':'img/p22/key.webp','Find a Room':'img/p23/bedroom.webp','Events & Friends':'img/p22/club.webp','Trusted Experts':'img/p20/visa.webp','Sellers and agents':'img/p20/keys.webp'};
+  function lbl(){try{document.querySelectorAll('#main .p15-li, #main .p15-hero').forEach(r=>{const t=r.querySelector('b,h2');const im=r.querySelector('.z8-ph img,.p15-b img');if(!t||!im)return;const k=LBL[t.textContent.trim()];if(k&&im.getAttribute('src')!==k)im.setAttribute('src',k)})}catch(e){}}
+  /* 5) Me: a member card on top + three numbers you can tap (mock v3); the rest of Me stays as it is */
+  let MINE=null,MLD=0;
+  function mMoney(c){const v=Math.round(c||0)/100,cur=(P15.d&&P15.d.cur)||'USD';try{const t=money(v,cur);return /\./.test(t)?t:t+'.00'}catch(e){return v.toFixed(2)}}
+  function mFill(){try{const m=MINE;if(!m||m.err)return;const pl=m.people||[];const q=c=>document.querySelector(c);
+    if(q('.p63e'))q('.p63e').textContent=mMoney(m.month_cents);if(q('.p63b'))q('.p63b').textContent=String(pl.filter(x=>x.kind==='biz').length);if(q('.p63f'))q('.p63f').textContent=String(pl.filter(x=>x.kind!=='biz').length)}catch(e){}}
+  if(typeof a6me==='function'){const _me=a6me;a6me=function(){const h=_me.apply(this,arguments);try{if(typeof c10biz==='function'&&c10biz())return h;
+    const me=S.me||{},d=P15.d||{},plus=!!d.plus,pr=(typeof p15price==='function'&&p15price('plus_m'))||'';
+    const card=`<div class="p63mc"><div class="p63mc-r1"><img src="img/na-mark.png" alt=""><b>NeuAmigo</b><span>${plus?'Plus member':'Member'}</span></div>
+      <div class="p63mc-nm">${esc(me.name||'')}</div><div class="p63mc-sub">${esc([me.city,me.country].filter(Boolean).join(', '))}</div>
+      <div class="p63mc-r2"><span><small>Your plan</small><b>${plus?'NeuAmigo Plus':'No plan yet'}</b>${plus?'':`<i>Plus from ${esc(pr)} a month</i>`}</span><button data-a="p15open" data-v="${plus?'plus':'plans'}">${plus?'Manage':'See plans'}</button></div></div>
+      <div class="p63st"><button data-a="n57earn"><b class="p63e">${MINE&&!MINE.err?mMoney(MINE.month_cents):mMoney(0)}</b><small>Earned this month</small></button><button data-a="n57qr" data-k="biz"><b class="p63b">0</b><small>Businesses you brought</small></button><button data-a="n57qr" data-k="friend"><b class="p63f">0</b><small>Friends you brought</small></button></div><i class="a6-plan p63anc" style="display:none !important"></i>`;
+    let o=h.replace(/<div class="a6-who">[\s\S]*?<\/small><\/span><\/div>/,card).replace(/<button class="a6-plan"[\s\S]*?<\/button>/,'');
+    if(!MLD){MLD=1;API.rpc('bring_mine16',{}).then(r=>{MINE=r||{};mFill()}).catch(()=>{})}else setTimeout(mFill,0);
+    return o}catch(e){return h}};try{c11me=a6me}catch(e){}}
   /* toasts always say NeuAmigo (this is the NeuAmigo app) */
   try{const _t=toast;toast=function(m,i){if(typeof m==='string')m=m.replace(/NeuMarry(?! app|\.com| for)/g,'NeuAmigo');return _t.call(this,m,i)}}catch(e){}
   /* 3) old pages -> current pages */
